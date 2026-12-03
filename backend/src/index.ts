@@ -13,18 +13,13 @@ import { guestRequestsRouter } from "./routes/guestRequests";
 import { photosRouter } from "./routes/photos";
 import { wishesRouter } from "./routes/wishes";
 import { hotelReservationsRouter } from "./routes/hotelReservations";
-import { asoebiPaymentsRouter } from "./routes/asoebiPayments";
 import { seedPhoneGuests } from "./seed/phoneGuests";
-import { seedAsoebiPayments } from "./seed/asoebiPayments";
-import { backfillAsoebiPackages } from "./seed/asoebiPackageBackfill";
 import { backfillApprovedGuestRequests } from "./seed/approvedGuestRequestsBackfill";
 import { backfillDefaultEngagement } from "./seed/defaultEngagementBackfill";
 
 async function main() {
   await connectDb();
   await seedPhoneGuests();
-  await seedAsoebiPayments();
-  await backfillAsoebiPackages();
   await backfillApprovedGuestRequests();
   await backfillDefaultEngagement();
 
@@ -48,7 +43,6 @@ async function main() {
   app.use("/api/photos", photosRouter);
   app.use("/api/wishes", wishesRouter);
   app.use("/api/hotel-reservations", hotelReservationsRouter);
-  app.use("/api/asoebi-payments", asoebiPaymentsRouter);
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof multer.MulterError || err instanceof Error) {
