@@ -1,16 +1,13 @@
 import express, { ErrorRequestHandler } from "express";
 import cors from "cors";
-import http from "http";
 import path from "path";
 import multer from "multer";
 import { env } from "./config/env";
 import { connectDb } from "./config/db";
-import { initSockets } from "./sockets";
 import { authRouter } from "./routes/auth";
 import { settingsRouter } from "./routes/settings";
 import { guestsRouter } from "./routes/guests";
 import { guestRequestsRouter } from "./routes/guestRequests";
-import { photosRouter } from "./routes/photos";
 import { wishesRouter } from "./routes/wishes";
 import { hotelReservationsRouter } from "./routes/hotelReservations";
 import { seedPhoneGuests } from "./seed/phoneGuests";
@@ -40,7 +37,6 @@ async function main() {
   app.use("/api/settings", settingsRouter);
   app.use("/api/guests", guestsRouter);
   app.use("/api/guest-requests", guestRequestsRouter);
-  app.use("/api/photos", photosRouter);
   app.use("/api/wishes", wishesRouter);
   app.use("/api/hotel-reservations", hotelReservationsRouter);
 
@@ -53,10 +49,7 @@ async function main() {
   };
   app.use(errorHandler);
 
-  const server = http.createServer(app);
-  initSockets(server);
-
-  server.listen(env.port, () => {
+  app.listen(env.port, () => {
     console.log(`Backend listening on port ${env.port} (payment mode: ${env.paymentMode})`);
   });
 }

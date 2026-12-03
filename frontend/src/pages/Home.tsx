@@ -71,12 +71,6 @@ export function Home() {
             >
               Hotel Reservation
             </Link>
-            <Link
-              to="/photos"
-              className="rounded-full border border-sage/40 px-6 py-3 font-mono text-sm text-sage transition-transform hover:scale-[1.03]"
-            >
-              Photo Wall
-            </Link>
           </div>
 
           <p className="mt-6 max-w-md text-sm text-ink/60">

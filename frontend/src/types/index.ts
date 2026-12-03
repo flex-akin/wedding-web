@@ -34,15 +34,6 @@ export interface AsoEbiOrder {
   createdAt: string;
 }
 
-export interface Photo {
-  _id: string;
-  url: string;
-  uploadedBy?: string;
-  approved: boolean;
-  likedBy: string[];
-  challengeTag: "groomsmen" | "bridal-team" | "parents" | null;
-  createdAt: string;
-}
 
 export interface VenueInfo {
   name: string;

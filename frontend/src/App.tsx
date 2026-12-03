@@ -7,7 +7,6 @@ import { SplashScreen, shouldShowSplash } from "./components/SplashScreen";
 import { Home } from "./pages/Home";
 import { Directions } from "./pages/Directions";
 import { Gifts } from "./pages/Gifts";
-import { PhotoWall } from "./pages/PhotoWall";
 import { RSVP } from "./pages/RSVP";
 import { RsvpLookup } from "./pages/RsvpLookup";
 import { OurStory } from "./pages/OurStory";
@@ -19,7 +18,6 @@ import { AdminLogin } from "./pages/admin/Login";
 import { AdminDashboard } from "./pages/admin/Dashboard";
 import { AdminGuests } from "./pages/admin/Guests";
 import { AdminGuestRequests } from "./pages/admin/GuestRequests";
-import { AdminPhotos } from "./pages/admin/Photos";
 import { AdminSettings } from "./pages/admin/Settings";
 import { AdminWishes } from "./pages/admin/Wishes";
 import { AdminHotelReservations } from "./pages/admin/HotelReservations";
@@ -43,7 +41,6 @@ function App() {
           <Route path="order-of-the-day" element={<OrderOfTheDay />} />
           <Route path="photoshoot" element={<Photoshoot />} />
           <Route path="gifts" element={<Gifts />} />
-          <Route path="photos" element={<PhotoWall />} />
           <Route path="wishes" element={<Wishes />} />
           <Route path="hotel" element={<HotelReservation />} />
         </Route>
@@ -54,7 +51,6 @@ function App() {
             <Route path="admin" element={<AdminDashboard />} />
             <Route path="admin/guests" element={<AdminGuests />} />
             <Route path="admin/guest-requests" element={<AdminGuestRequests />} />
-            <Route path="admin/photos" element={<AdminPhotos />} />
             <Route path="admin/wishes" element={<AdminWishes />} />
             <Route path="admin/hotel-reservations" element={<AdminHotelReservations />} />
             <Route path="admin/settings" element={<AdminSettings />} />

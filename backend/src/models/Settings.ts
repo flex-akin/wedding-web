@@ -161,7 +161,7 @@ const settingsSchema = new Schema(
     partnerTwoName: { type: String, default: "Flora" },
     weddingDate: { type: Date, default: () => new Date("2026-12-19T07:00:00.000Z") },
     rsvpDeadline: { type: Date },
-    heroImageUrl: { type: String, default: "/images/IMG_0041.jpg" },
+    heroImageUrl: { type: String, default: "/images/8.jpg" },
     ceremony: {
       type: venueSchema,
       default: () => ({
